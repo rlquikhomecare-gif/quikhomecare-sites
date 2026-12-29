@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /thank-you
-Disallow: /checklist-full
-Disallow: /resource-sheet-print
-Disallow: /senior-transition-checklist.pdf
-Sitemap: https://guide.quikhomecare.com/sitemap.xml

@@ -1,8 +1,7 @@
-# Quikhomecare sites
+# quikhomecare.com
 
-Public web pages of quikhomecare.com and guide.quikhomecare.com, copied from Netlify on Dec 29, 2026.
+The main Quikhomecare site, served by GitHub Pages.
 
-- `quikhomecare.com/` holds the main site's pages.
-- `guide.quikhomecare.com/` holds the family guide site.
-
-The Carefinder backend and its data are not in this repo. They stay private on Netlify.
+- Pages live at the repo root (`index.html`, `terms/`, `privacy-policy/`, `refer/`).
+- `/finder/` only forwards visitors to finder.quikhomecare.com. The Careplacement Finder and its backend stay private on Netlify.
+- The family guide site lives in the separate `quikhomecare-guide` repo.
