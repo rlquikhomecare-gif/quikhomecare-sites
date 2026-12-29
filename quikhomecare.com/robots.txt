@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /finder/app/
+Disallow: /finder/admin/
+Allow: /
+
+Sitemap: https://quikhomecare.com/sitemap.xml

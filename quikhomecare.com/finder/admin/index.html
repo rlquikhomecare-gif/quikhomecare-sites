@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Trial Codes | Quikhomecare</title>
+<style>
+:root{--bg:#F4F6FA;--card:#FDFEFF;--ink:#1B2F55;--muted:#4A5560;--line:#DCE3EE;--blue:#2A5A9A;--bad:#A3322A;--good:#1E7A4C}
+@media (prefers-color-scheme: dark){:root{--bg:#0F1B33;--card:#17264A;--ink:#E9EEF6;--muted:#B4C0D2;--line:#2A3D66;--blue:#8FB8E8;--bad:#F09A90;--good:#7FD3A6;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',Arial,sans-serif;padding:24px max(16px,env(safe-area-inset-left,0px))}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-family:Georgia,serif;margin:0;font-size:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+label{font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+input,select{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 18px;background:var(--blue);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--blue);border:1px solid var(--line);padding:6px 12px}
+.msg{font-weight:700;min-height:1.4em}
+.err{color:var(--bad)}
+.new{font-size:22px;font-weight:800;letter-spacing:1px;user-select:all}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tablewrap{overflow-x:auto}
+.off{color:var(--bad);font-weight:700}.on{color:var(--good);font-weight:700}
+code{font-weight:800}
+</style>
+</head>
+<body>
+<main>
+  <img src="/img/logo.png" alt="Quikhomecare" style="width:110px;height:auto;background:#FDFEFF;border-radius:10px;padding:6px"><h1>Trial codes</h1>
+  <section class="card" id="login">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button id="go" type="button">Open</button>
+    <div class="msg err" id="loginMsg" role="alert"></div>
+  </section>
+
+  <section class="card" id="reqs" hidden>
+    <h2 style="margin:0;font-size:20px">Trial requests</h2>
+    <div class="tablewrap"><table><thead><tr><th>When</th><th>Agency</th><th>Contact</th><th>Status</th><th></th></tr></thead><tbody id="sreqs"></tbody></table></div>
+  </section>
+
+  <section class="card" id="create" hidden>
+    <h2 style="margin:0;font-size:20px">New trial code</h2>
+    <div class="grid">
+      <div><label for="agency">Agency name</label><input id="agency" placeholder="Placement Helpers"></div>
+      <div><label for="initials">Initials</label><input id="initials" maxlength="4" placeholder="PH"></div>
+      <div><label for="contact">Contact (name, email)</label><input id="contact" placeholder="Valerie, valerie@..."></div>
+      <div><label for="home">Opens on (city or county)</label><input id="home" placeholder="Their city or county, e.g. Long Beach"></div>
+      <div><label for="days">Days</label><select id="days"><option>7</option><option selected>14</option><option>30</option></select></div>
+    </div>
+    <button id="make" type="button">Create code</button>
+    <div class="msg" id="made" role="status"></div>
+  </section>
+
+  <section class="card" id="list" hidden>
+    <h2 style="margin:0;font-size:20px">All codes</h2>
+    <div class="tablewrap"><table><thead><tr><th>Code</th><th>Agency</th><th>Expires</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="logbox"></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let PW = "";
+try { PW = sessionStorage.getItem("cpf-admin") || ""; } catch(e){}
+async function call(op, body){
+  const r = await fetch("/api/finder?op=" + op, {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({...body, password: PW})});
+  const j = await r.json().catch(()=>({}));
+  if (!r.ok) throw new Error(j.error || "Something went wrong.");
+  return j;
+}
+function day(s){ return new Date(s).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}); }
+async function refresh(){
+  const {codes} = await call("admin-list", {});
+  const tb = $("rows"); tb.textContent = "";
+  codes.forEach(c=>{
+    const tr = tb.insertRow();
+    const expired = new Date(c.expires) < new Date();
+    const cells = [c.code, c.agency + (c.contact ? " · " + c.contact : ""), day(c.expires), !c.active ? "Off" : expired ? "Expired" : "Active"];
+    cells.forEach((v,i)=>{ const td = tr.insertCell(); if (i===0){ const k=document.createElement("code"); k.textContent=v; td.appendChild(k);} else td.textContent = v; if (i===3) td.className = c.active && !expired ? "on" : "off"; });
+    const td = tr.insertCell();
+    const t = document.createElement("button"); t.className="ghost"; t.type="button"; t.textContent = c.active ? "Turn off" : "Turn on";
+    t.onclick = async()=>{ await call("admin-toggle",{code:c.code}); refresh(); };
+    const l = document.createElement("button"); l.className="ghost"; l.type="button"; l.textContent = "Activity";
+    l.onclick = async()=>{ const {log} = await call("admin-log",{code:c.code}); const box=$("logbox"); box.textContent=""; const h=document.createElement("h3"); h.textContent="Activity for " + c.code; box.appendChild(h);
+      if (!log.length) box.appendChild(document.createTextNode("Not used yet."));
+      log.slice().reverse().slice(0,60).forEach(e=>{ const p=document.createElement("div"); p.textContent = new Date(e.at).toLocaleString() + " · " + e.what; box.appendChild(p); }); };
+    td.append(t, " ", l);
+  });
+}
+let fromReq = null;
+async function refreshReqs(){
+  const {signups} = await call("admin-signups", {});
+  const tb = $("sreqs"); tb.textContent = "";
+  if (!signups.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.textContent = "No requests yet."; return; }
+  signups.forEach(s=>{
+    const tr = tb.insertRow();
+    [new Date(s.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}), s.agency + " · " + s.city, s.name + " · " + s.phone + " · " + s.email + (s.note ? " · “" + s.note + "”" : ""), s.status + (s.code ? " (" + s.code + ")" : "")]
+      .forEach((v,i)=>{ const td = tr.insertCell(); td.textContent = v; if (i===3) td.className = s.status==="new" ? "on" : ""; });
+    const td = tr.insertCell();
+    const b = document.createElement("button"); b.className = "ghost"; b.type = "button"; b.textContent = "Make code";
+    b.onclick = ()=>{ fromReq = s; $("agency").value = s.agency; $("contact").value = s.name + ", " + s.email + ", " + s.phone;
+      $("initials").value = s.agency.split(/\s+/).filter(w=>/^[A-Za-z]/.test(w) && !/^(of|the|and|&)$/i.test(w)).map(w=>w[0]).join("").slice(0,4).toUpperCase();
+      $("home").value = ""; $("create").scrollIntoView({behavior:"smooth"}); $("home").focus(); };
+    td.appendChild(b);
+  });
+}
+async function open(){
+  try { await refresh(); await refreshReqs(); $("login").hidden = true; $("reqs").hidden = false; $("create").hidden = false; $("list").hidden = false; try { sessionStorage.setItem("cpf-admin", PW); } catch(e){} }
+  catch(e){ $("loginMsg").textContent = e.message; PW = ""; }
+}
+$("go").onclick = ()=>{ PW = $("pw").value; open(); };
+$("pw").addEventListener("keydown", e=>{ if (e.key==="Enter") $("go").click(); });
+$("make").onclick = async()=>{
+  try {
+    const c = await call("admin-create", {agency:$("agency").value, initials:$("initials").value, contact:$("contact").value, home:$("home").value || "Los Angeles", days:$("days").value});
+    const link = location.origin + "/finder/app/#" + c.code;
+    $("made").textContent = "";
+    const d = document.createElement("div"); d.className="new"; d.textContent = c.code;
+    const p = document.createElement("div"); p.textContent = "Link to send: " + link + " (expires " + day(c.expires) + ")";
+    $("made").append(d, p);
+    if (fromReq) { await call("admin-signup-done", {at: fromReq.at, email: fromReq.email, status: "code sent", code: c.code}); fromReq = null; refreshReqs(); }
+    refresh();
+  } catch(e){ $("made").textContent = e.message; }
+};
+if (PW) open();
+</script>
+</body>
+</html>
