@@ -1,0 +1,19 @@
+# Quikhomecare
+
+> Quikhomecare helps small and mid-sized senior placement agencies and home care agencies in California serve more families with less work. Its platform answers every family call and text 24/7, takes the intake, books the agency's callback, reaches out to care facilities for open beds, and keeps families organized in one place. The agency owner approves every match and stays the face of the agency.
+
+## Plans
+- Silver (CareCall): Jessica, a 24/7 assistant, $497 a month; setup fee waived through January 31, 2027; 30-day guarantee
+- Gold (CareCall + CarePlacement): adds facility matching and open-bed outreach, $1,497 a month
+- Platinum (CareCall + CarePlacement + CareConnection): adds a client management system with follow-up of families who went quiet, $1,797 a month
+- Setup for Gold and Platinum is quoted on the demo
+
+## Links
+- [Home page and pricing](https://quikhomecare.com/)
+- [Book a demo](https://api.leadconnectorhq.com/widget/booking/HZzYbqX7L9vGcvgokuZR)
+- [Careplacement Finder](https://finder.quikhomecare.com/finder/): placement research tool for agencies (California-wide, access code)
+- [Senior Transition Guide for families](https://guide.quikhomecare.com/)
+- [Terms](https://quikhomecare.com/terms/) · [Privacy policy](https://quikhomecare.com/privacy-policy/)
+
+## Contact
+hello@quikhomecare.com · (949) 209-4866
