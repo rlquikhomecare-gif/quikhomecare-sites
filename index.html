@@ -107,7 +107,7 @@ header.top .btn{padding:10px 18px;font-size:15px}
 .plan-head{display:flex;flex-direction:column}
 .plan.gold .tier{color:var(--gold);border-color:#C9A24E;background:var(--gold-bg)}
 .plan.platinum .tier{color:var(--platinum);border-color:#8796AB;background:var(--platinum-bg)}
-.plan .tag{margin-top:auto;font-weight:800;color:var(--accent)}
+.plan .tag{margin-top:0;font-weight:800;color:var(--accent)}
 .plan.featured{border:2px solid var(--accent)}
 .addon{margin-top:24px;background:var(--surface);border:2px dashed #8796AB;border-radius:18px;padding:26px 28px;display:grid;grid-template-columns:1.4fr 1fr;gap:16px 40px;align-items:center}
 .addon .eyebrow{display:block;margin-bottom:6px}
@@ -507,8 +507,11 @@ document.querySelectorAll('.copy').forEach(function(btn){
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b218f015e60cfe84a0f20bf"></script>
 <script>
 (function(){
-  function eq(){var h=document.querySelectorAll('.plan-head');h.forEach(function(e){e.style.minHeight=''});
-    if(window.innerWidth<900)return; var m=0;h.forEach(function(e){m=Math.max(m,e.offsetHeight)});h.forEach(function(e){e.style.minHeight=m+'px'});}
+  function rows(sel){var g={};document.querySelectorAll('.plan').forEach(function(c){var e=c.querySelector(sel);if(!e)return;var k=Math.round(c.getBoundingClientRect().top);(g[k]=g[k]||[]).push(e)});return Object.keys(g).map(function(k){return g[k]})}
+  function eq(){document.querySelectorAll('.plan-head').forEach(function(e){e.style.minHeight=''});document.querySelectorAll('.plan .tag').forEach(function(e){e.style.marginTop=''});
+    if(window.innerWidth<700)return;
+    rows('.plan-head').forEach(function(r){var m=0;r.forEach(function(e){m=Math.max(m,e.offsetHeight)});r.forEach(function(e){e.style.minHeight=m+'px'})});
+    rows('.tag').forEach(function(r){var t=r.map(function(e){return e.getBoundingClientRect().top+scrollY}),m=Math.max.apply(null,t);r.forEach(function(e,i){e.style.marginTop=(m-t[i])+'px'})});}
   window.addEventListener('load',eq);window.addEventListener('resize',eq);if(document.fonts)document.fonts.ready.then(eq);
 })();
 </script>
