@@ -60,7 +60,8 @@ nav.links a:hover{color:var(--deep-ink)}
 header.top .btn{padding:10px 18px;font-size:15px}
 
 /* Hero */
-.hero{background:var(--deep);color:var(--deep-ink)}
+.hero{color:var(--deep-ink);background:linear-gradient(90deg,rgba(27,47,85,.97) 0%,rgba(27,47,85,.92) 38%,rgba(27,47,85,.55) 62%,rgba(27,47,85,.30) 100%),url(img/hero.jpg) right center/cover no-repeat,var(--deep)}
+.hero .wrap>div{max-width:620px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-block:64px 72px}
 .hero .eyebrow{color:var(--sky)}
 .hero h1{font-size:clamp(40px,6vw,68px);margin-top:14px}
@@ -195,6 +196,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @media (max-width:900px){
   nav.links{display:none}
   .hero .wrap,.contact .wrap{grid-template-columns:1fr}
+  .hero{background:linear-gradient(180deg,rgba(27,47,85,.80) 0%,rgba(27,47,85,.93) 45%,rgba(27,47,85,.97) 100%),url(img/hero.jpg) 65% top/cover no-repeat,var(--deep)}
   .steps{grid-template-columns:repeat(2,1fr)}
   .plans,.trust{grid-template-columns:1fr}
 }
@@ -233,10 +235,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <a class="btn ghost" href="#pricing">See pricing</a>
         </div>
       </div>
-      <figure>
-        <img src="img/hero.jpg" alt="Smiling seniors playing a board game together around a table">
-        <figcaption><b>Right place, right time.</b> You get a shortlist of open, in-budget facilities to approve, fast.</figcaption>
-      </figure>
     </div>
   </section>
 
