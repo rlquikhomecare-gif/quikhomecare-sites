@@ -172,8 +172,13 @@ details[open] summary::after{content:"–"}
 details p{color:var(--muted);margin-top:10px}
 
 /* Contact */
-.contact{background:var(--deep);color:var(--deep-ink)}
-.contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:80px}
+.contact{color:var(--deep-ink);background:linear-gradient(90deg,rgba(27,47,85,.98) 0%,rgba(27,47,85,.95) 42%,rgba(27,47,85,.55) 60%,rgba(27,47,85,.22) 78%,rgba(27,47,85,.18) 100%),url(img/contact-family-call.jpg) 70% center/cover no-repeat,var(--deep)}
+.contact .wrap{display:grid;grid-template-columns:1fr;gap:28px;align-items:start;padding-block:80px}
+.contact .wrap>*{max-width:600px}
+.contact .card-c{max-width:520px;box-shadow:0 12px 34px rgba(10,19,36,.35)}
+.contact .card-c .logo{height:60px}
+.contact .card-c .val a{font-weight:700}
+.contact .card-c a[href^="tel:"]{font-size:26px;white-space:nowrap}
 .contact .eyebrow{color:var(--sky)}
 .contact h2{font-size:clamp(32px,4.5vw,48px);margin-top:12px}
 .contact .sub{color:var(--deep-muted);margin-top:16px;max-width:52ch}
@@ -196,6 +201,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @media (max-width:900px){
   nav.links{display:none}
   .hero .wrap,.contact .wrap{grid-template-columns:1fr}
+  .contact{background:linear-gradient(180deg,rgba(27,47,85,.72) 0%,rgba(27,47,85,.93) 40%,rgba(27,47,85,.97) 100%),url(img/contact-family-call.jpg) 72% top/auto 520px no-repeat,var(--deep)}
   .statement{background:linear-gradient(180deg,rgba(27,47,85,.85) 0%,rgba(27,47,85,.95) 100%),url(img/statement-desk.jpg) 60% center/cover no-repeat,var(--deep)}
   .hero{background:linear-gradient(180deg,rgba(27,47,85,.80) 0%,rgba(27,47,85,.93) 45%,rgba(27,47,85,.97) 100%),url(img/hero.jpg) 65% top/cover no-repeat,var(--deep)}
   .steps{grid-template-columns:repeat(2,1fr)}
