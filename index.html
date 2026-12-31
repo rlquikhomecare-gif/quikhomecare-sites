@@ -104,6 +104,7 @@ header.top .btn{padding:10px 18px;font-size:15px}
 .payresults .fn{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 .plan .tier{display:inline-block;justify-self:start;align-self:flex-start;border:2px solid;border-radius:8px;padding:4px 12px}
 .plan.silver .tier{color:var(--silver);border-color:#A9B2BE;background:var(--silver-bg)}
+.plan-head{display:flex;flex-direction:column}
 .plan.gold .tier{color:var(--gold);border-color:#C9A24E;background:var(--gold-bg)}
 .plan.platinum .tier{color:var(--platinum);border-color:#8796AB;background:var(--platinum-bg)}
 .plan .tag{margin-top:auto;font-weight:800;color:var(--accent)}
@@ -283,10 +284,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <article class="plan silver">
           <img src="img/jessica.jpg" alt="A professional woman in a navy blazer taking a call at her desk" style="object-position:50% 18%">
           <div class="body">
-            <p class="tier">Silver Plan</p>
+            <div class="plan-head"><p class="tier">Silver Plan</p>
             <h3>CareCall</h3>
-            <p class="setup" style="margin-top:-8px">Your 24-hour assistant</p>
-            <p class="price">$497<small> / month</small></p>
+            <p class="setup" style="margin-top:6px">Your 24-hour assistant</p>
+            </div>
+<p class="price">$497<small> / month</small></p>
             <p class="setup">Setup fee: <s class="was">$750</s> <b class="now">$0</b> through January 31, 2027</p>
             <p class="guarantee"><b>30-day guarantee:</b> if your assistant doesn't catch a lead you would have missed, your next month is free.</p>
             <ul>
@@ -302,9 +304,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <article class="plan gold featured">
           <img src="img/hero-woman.jpg" alt="Smiling senior woman sitting on a sofa in a bright living room" style="object-position:58% 25%">
           <div class="body">
-            <p class="tier">Gold Plan</p>
+            <div class="plan-head"><p class="tier">Gold Plan</p>
             <h3>CareCall + CarePlacement</h3>
-            <p class="price">$1,497<small> / month</small></p>
+            </div>
+<p class="price">$1,497<small> / month</small></p>
             <p class="setup">One-time setup, quoted on your demo for your agency's size</p>
             <p class="payresults"><b>Or pay for results*:</b> $997 a month plus $350 per move-in.<span class="fn"><b>*We only win when you win.</b> Lower monthly fee, plus $350 only when a family we booked moves in.</span></p>
             <ul>
@@ -322,10 +325,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <article class="plan platinum">
           <img src="img/careconnect.jpg" alt="Smiling couple on a leather couch reading good news on a phone together">
           <div class="body">
-            <p class="tier">Platinum Plan</p>
+            <div class="plan-head"><p class="tier">Platinum Plan</p>
             <h3>CareCall + CarePlacement + CareConnection</h3>
-            <p class="setup" style="margin-top:-8px">CareConnection: Your Client Management System</p>
-            <p class="price">$1,797<small> / month</small></p>
+            </div>
+<p class="price">$1,797<small> / month</small></p>
             <p class="setup">One-time setup, quoted on your demo for your agency's size</p>
             <ul>
               <li>Everything in CareCall + CarePlacement</li>
@@ -502,6 +505,13 @@ document.querySelectorAll('.copy').forEach(function(btn){
 </script>
 
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b218f015e60cfe84a0f20bf"></script>
+<script>
+(function(){
+  function eq(){var h=document.querySelectorAll('.plan-head');h.forEach(function(e){e.style.minHeight=''});
+    if(window.innerWidth<900)return; var m=0;h.forEach(function(e){m=Math.max(m,e.offsetHeight)});h.forEach(function(e){e.style.minHeight=m+'px'});}
+  window.addEventListener('load',eq);window.addEventListener('resize',eq);if(document.fonts)document.fonts.ready.then(eq);
+})();
+</script>
 <dialog id="vid" aria-labelledby="vid-title">
 <style>
 #vid{border:0;border-radius:18px;padding:0;max-width:720px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(10,19,36,.35);color:#0F1A2E;background:#fff}
