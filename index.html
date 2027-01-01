@@ -105,6 +105,15 @@ header.top .btn{padding:10px 18px;font-size:15px}
 .payresults .fn{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 .plan .tier{display:inline-block;justify-self:start;align-self:flex-start;border:2px solid;border-radius:8px;padding:4px 12px}
 .plan.silver .tier{color:var(--silver);border-color:#A9B2BE;background:var(--silver-bg)}
+.fam-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.fam-card{background:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 24px rgba(27,47,85,.08)}
+.fam-card .n{display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;background:var(--deep);color:#fff;font-weight:800}
+.fam-card h3{margin-top:14px;font-size:22px}
+.fam-card p{margin-top:8px;color:#4A5560}
+.fam-seat{margin-top:24px;background:var(--deep);color:#fff;border-radius:18px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.fam-seat-h{margin:0;font-family:var(--display);font-size:clamp(22px,2.2vw,28px);font-weight:700}
+.fam-seat-p{margin:6px 0 0;color:var(--deep-muted);max-width:60ch}
+@media(max-width:860px){.fam-cards{grid-template-columns:1fr}.fam-seat{flex-direction:column;align-items:flex-start}.fam-seat .plans-cta-btn{align-self:stretch;text-align:center}}
 .plans-cta{margin:24px 0;background:linear-gradient(90deg,rgba(27,47,85,.97) 0%,rgba(27,47,85,.93) 38%,rgba(27,47,85,.62) 58%,rgba(27,47,85,.55) 80%,rgba(27,47,85,.80) 100%),url(img/demo-video-call.jpg) 66% 12%/cover no-repeat,var(--deep);color:var(--deep-ink);border-radius:18px;padding:56px 40px;min-height:220px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 10px 30px rgba(27,47,85,.18)}
 .plans-cta-h{margin:0;font-family:var(--display);font-size:clamp(24px,2.4vw,32px);font-weight:700;color:#fff}
 .plans-cta-p{margin:6px 0 0;color:var(--deep-muted);font-size:17px}
@@ -282,6 +291,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <div class="step"><span class="n">Step 3</span><h3>Check</h3><p>Your assistant texts, emails and calls matching facilities for open beds and current rates.</p></div>
         <div class="step"><span class="n">Step 4</span><h3>Approve</h3><p>Your assistant checks in with you first, sending the best 3–5 open, in-budget options. Nothing goes to the family until you say so.</p></div>
         <div class="step"><span class="n">Step 5</span><h3>Close</h3><p>You call the family with answers in hand and make the placement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="families">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">New families</p>
+        <h2>Families find us. We send them to you.</h2>
+        <p class="lede">Most platforms help you handle the families you already have. We also bring you new ones.</p>
+      </div>
+      <div class="fam-cards">
+        <div class="fam-card"><span class="n">1</span><h3>Families find our guide</h3><p>Families across California use our free Senior Transition Guide and call our family line when they need help finding care.</p></div>
+        <div class="fam-card"><span class="n">2</span><h3>Jessica screens every call</h3><p>Day or night, she learns the care needs, budget, timing and location, so that you know who you're calling before you dial.</p></div>
+        <div class="fam-card"><span class="n">3</span><h3>You get the family</h3><p>With the family's OK, we hand them to a partner agency in their area. You take it from there.</p></div>
+      </div>
+      <div class="fam-seat">
+        <div>
+          <p class="fam-seat-h">Three partner seats per region.</p>
+          <p class="fam-seat-p">Now opening in Sacramento, Orange County and the South Bay. Seats are kept by the service families get, not by who signed first.</p>
+        </div>
+        <a class="plans-cta-btn" href="https://api.leadconnectorhq.com/widget/booking/HZzYbqX7L9vGcvgokuZR" target="_blank" rel="noopener">Ask about a partner seat</a>
       </div>
     </div>
   </section>
